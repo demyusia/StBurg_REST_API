@@ -17,9 +17,9 @@ concurrency:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 20
+    outputs:
+      report: ${{ steps.report.outcome }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -49,7 +49,15 @@ jobs:
         with:
           path: target/site/allure-maven-plugin
 
+  deploy:
+    needs: tests
+    if: always() && needs.tests.outputs.report == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        if: always() && steps.report.outcome == 'success'
         uses: actions/deploy-pages@v5
