@@ -1,5 +1,6 @@
 ## Автоматизация тестирования REST API
 [![CI](https://github.com/demyusia/StBurg_REST_API/actions/workflows/ci.yml/badge.svg)](https://github.com/demyusia/StBurg_REST_API/actions/workflows/ci.yml)
+[![Allure Report](https://img.shields.io/badge/Allure%20Report-View-brightgreen)](https://demyusia.github.io/StBurg_REST_API/)
 
 В рамках этого проекта был разработан фреймворк для автоматизации проверки бизнес-логики бэкенда приложения `Stellar Burgers`. Тесты покрывают ключевые эндпоинты управления пользователями и заказами.
 
